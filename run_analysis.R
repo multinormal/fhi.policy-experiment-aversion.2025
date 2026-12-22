@@ -43,29 +43,39 @@ if (!dir.exists(here("results"))) {
 
 # `trim` controls weight trimming in table1.R / table3.R. Set FALSE for the
 # main analysis; a second pass with trim=TRUE below produces the sensitivity
-# analysis (Tables S5/S6).
+# analysis (Tables S5/S6). #TO DO change
 trim <- FALSE
 
-# Table 1
-source(here("table1.R"))
+# Figure 1
+source(here("figure1.R"))
 
-# Table 2
-source(here("table2.R"))
+# Figure 2
+source(here("figure2.R"))
 
-# Table 3
-source(here("table3.R"))
-######################## Sensitivity analysis #################
+# Figure 3
+source(here("figure3.R"))
 
-# Supplementary Table S2 (full education / voting-intention breakdown)
+######################## Supplementary appendix #################
+
+# Supplementary Table S2, equivalent to shell table Table 1 in th protocol and
+# analysis plan with full education / voting-intention breakdown
 source(here("tableS2.R"))
 
-# Supplementary Table S3 (sample average treatment effect, SATE)
+# Supplementary Table S3, equivalent to shell table Table 2 in the protocol and
+# analysis plan
 source(here("tableS3.R"))
 
+# Supplementary Table S4, equivalent to shell table Table 3 in the protocol and
+# analysis plan
+source(here("tableS4.R"))
+
+# Supplementary Table S5 (sample average treatment effect, SATE)
+source(here("tableS5.R"))
+
 # Re-run Tables 1 and 3 with trimmed calibration weights (5th/95th percentile)
-# to produce Tables S4 and S5.
+# to produce Tables S6 and S7.
 trim <- TRUE
-source(here("table1.R"))
-source(here("table3.R"))
+source(here("tableS2.R"))
+source(here("tableS4.R"))
 
 #Results found in results folder
